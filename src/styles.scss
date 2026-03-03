@@ -1,0 +1,13 @@
+/* Global styles */
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: #f5f8fa;
+    min-height: 100vh;
+}
+
+/* ABP Smart Select CSS Variable Overrides */
+:root {
+    --abp-smart-select-primary: #009ef7;
+    --abp-smart-select-error: #f1416c;
+    --abp-smart-select-bg: #ffffff;
+}

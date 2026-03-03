@@ -1,0 +1,86 @@
+<!-- ═══════════════════════════════════════════════════════════════════════
+     ABP Smart Select — Reusable Dropdown with Search, Chips & Add-Item
+     ═══════════════════════════════════════════════════════════════════════ -->
+
+<div class="form-group abp-smart-select-container" [class.error-state]="errorMessage()">
+    <!-- Label -->
+    @if (label) {
+    <label class="form-label fw-semibold mb-1">{{ label }}</label>
+    }
+
+    <!-- Trigger / Display Area -->
+    <div class="select-trigger form-control d-flex align-items-center justify-content-between"
+        (click)="isOpen.set(!isOpen())" [class.is-invalid]="errorMessage()" role="combobox"
+        [attr.aria-expanded]="isOpen()" aria-haspopup="listbox" tabindex="0">
+        <div class="chips-wrapper d-flex flex-wrap gap-1">
+            @for (item of selectedValues(); track item.value) {
+            <span class="badge rounded-pill bg-primary d-flex align-items-center gap-1">
+                {{ item.label }}
+                <i class="fa fa-times cursor-pointer" (click)="removeChip(item, $event)" role="button"
+                    [attr.aria-label]="'Remove ' + item.label"></i>
+            </span>
+            }
+            @if (selectedValues().length === 0) {
+            <span class="text-muted">{{ placeholder | abpLocalization }}</span>
+            }
+        </div>
+        <i class="fa" [class.fa-chevron-down]="!isOpen()" [class.fa-chevron-up]="isOpen()"></i>
+    </div>
+
+    <!-- Dropdown Panel -->
+    @if (isOpen()) {
+    <div class="dropdown-menu show w-100 p-2 shadow-sm border-1" role="listbox">
+        <!-- Search + Spinner + Add Button -->
+        <div class="input-group mb-2">
+            <span class="input-group-text">
+                @if (isLoading()) {
+                <i class="fa fa-spinner fa-spin text-primary"></i>
+                } @else {
+                <i class="fa fa-search"></i>
+                }
+            </span>
+            <input type="text" class="form-control" [ngModel]="searchTerm()" (ngModelChange)="onSearchChange($event)"
+                [placeholder]="'::Search' | abpLocalization" [disabled]="isLoading()" autofocus
+                aria-label="Search options" />
+            @if (
+            filteredOptions().length === 0 &&
+            allowAdd &&
+            searchTerm() &&
+            !isLoading()
+            ) {
+            <button class="btn btn-outline-success" type="button" (click)="addItem()" aria-label="Add new item">
+                <i class="fa fa-plus-circle"></i>
+                {{ '::Add' | abpLocalization }}
+            </button>
+            }
+        </div>
+
+        <!-- Options List -->
+        <div class="options-container" #optionList style="max-height: 200px; overflow-y: auto">
+            @for (opt of filteredOptions(); track opt.value; let i = $index) {
+            <div class="dropdown-item d-flex justify-content-between align-items-center cursor-pointer"
+                [class.active]="i === focusedIndex()" (click)="selectOption(opt)" role="option"
+                [attr.aria-selected]="selectedValues().includes(opt)">
+                {{ opt.label }}
+                @if (selectedValues().includes(opt)) {
+                <i class="fa fa-check text-success"></i>
+                }
+            </div>
+            }
+
+            @if (filteredOptions().length === 0 && !isLoading()) {
+            <div class="text-center text-muted py-2">
+                {{ '::NoResultsFound' | abpLocalization }}
+            </div>
+            }
+        </div>
+    </div>
+    }
+
+    <!-- Validation Error -->
+    @if (errorMessage()) {
+    <div class="invalid-feedback d-block mt-1">
+        <i class="fa fa-exclamation-circle me-1"></i>{{ errorMessage() }}
+    </div>
+    }
+</div>

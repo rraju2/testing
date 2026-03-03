@@ -1,0 +1,33 @@
+{
+    "texts": {
+        "CategoryManagement": "Category Management",
+        "Categories": "Categories",
+        "PrimaryCategory": "Primary Category",
+        "SelectCategory": "Select a category...",
+        "SelectOne": "Select one...",
+        "Loading": "Loading...",
+        "Search": "Search...",
+        "Select": "Select...",
+        "Add": "Add",
+        "NoResultsFound": "No results found.",
+        "AreYouSure": "Confirmation Required",
+        "CreateNewItemConfirmationMessage": "The item '{0}' does not exist. Would you like to create it and add it to the list?",
+        "SuccessfullyCreated": "Successfully created.",
+        "SuccessfullySaved": "Successfully saved.",
+        "AlreadyExists": "This item already exists in the list.",
+        "InvalidFormatMessage": "Only letters, numbers, and single spaces between words are allowed.",
+        "DefaultErrorMessage": "An unexpected error occurred. Please try again.",
+        "CountrySelector": "Country Selector",
+        "VisitedCountries": "Countries You've Visited",
+        "Nationality": "Nationality",
+        "FilterByRegion": "Filter by Region",
+        "ShowAll": "Show All",
+        "CustomCountryList": "Custom Country List (Add allowed)",
+        "SearchCountries": "Search and select countries...",
+        "ChooseNationality": "Choose your nationality...",
+        "LoadingCountries": "Loading countries...",
+        "SaveSelection": "Save Selection",
+        "Reset": "Reset",
+        "PayloadReady": "Payload ready for ABP backend."
+    }
+}

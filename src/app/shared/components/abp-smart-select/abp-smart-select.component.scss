@@ -1,0 +1,175 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   ABP Smart Select — Theme-aware styles for LeptonX / Basic ABP themes
+   ═══════════════════════════════════════════════════════════════════════ */
+
+:host {
+    display: block;
+    width: 100%;
+}
+
+.abp-smart-select-container {
+    position: relative;
+
+    /* ── Trigger Bar ────────────────────────────────────────────────────── */
+    .select-trigger {
+        min-height: 42px;
+        background-color: var(--abp-smart-select-bg, #fff);
+        border: 1px solid #e4e6ef;
+        border-radius: 0.475rem;
+        cursor: pointer;
+        transition: border-color 0.2s ease;
+
+        &:hover {
+            border-color: #b5b5c3;
+        }
+
+        &:focus {
+            outline: none;
+            border-color: var(--abp-smart-select-primary, #009ef7);
+            box-shadow: 0 0 0 0.2rem rgba(0, 158, 247, 0.15);
+        }
+
+        &.is-invalid {
+            border-color: var(--abp-smart-select-error, #f1416c);
+        }
+    }
+
+    /* ── Chips ──────────────────────────────────────────────────────────── */
+    .chips-wrapper {
+        flex: 1;
+        min-width: 0;
+
+        .badge {
+            font-size: 0.8rem;
+            font-weight: 500;
+            padding: 0.35em 0.65em;
+            max-width: 180px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+
+            .fa-times {
+                font-size: 0.7rem;
+                opacity: 0.8;
+                transition: opacity 0.15s;
+
+                &:hover {
+                    opacity: 1;
+                }
+            }
+        }
+    }
+
+    /* ── Dropdown Panel ─────────────────────────────────────────────────── */
+    .dropdown-menu {
+        position: absolute;
+        z-index: 1100;
+        top: 100%;
+        left: 0;
+        background: #fff;
+        border: 1px solid #eee;
+        border-radius: 0.475rem;
+        margin-top: 2px;
+        animation: slideDown 0.15s ease-out;
+    }
+
+    /* ── Search Input Group ─────────────────────────────────────────────── */
+    .input-group {
+        .input-group-text {
+            background-color: transparent;
+            border-right: none;
+            min-width: 40px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .form-control {
+            border-left: none;
+
+            &:focus {
+                box-shadow: none;
+                border-color: #ced4da;
+            }
+        }
+    }
+
+    /* ── Option Items ───────────────────────────────────────────────────── */
+    .dropdown-item {
+        padding: 0.5rem 0.75rem;
+        border-radius: 0.35rem;
+        transition: background-color 0.12s;
+
+        &:hover {
+            background-color: #f1faff;
+        }
+
+        &.active {
+            background-color: #f1faff;
+            color: var(--abp-smart-select-primary, #009ef7);
+            font-weight: 500;
+        }
+    }
+
+    /* ── Options Container Scrollbar ────────────────────────────────────── */
+    .options-container {
+        &::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        &::-webkit-scrollbar-thumb {
+            background-color: #c4c4c4;
+            border-radius: 4px;
+        }
+
+        &::-webkit-scrollbar-track {
+            background-color: transparent;
+        }
+    }
+
+    /* ── Error Message ──────────────────────────────────────────────────── */
+    .invalid-feedback {
+        font-size: 0.85rem;
+        color: var(--abp-smart-select-error, #f1416c);
+    }
+
+    /* ── Utilities ──────────────────────────────────────────────────────── */
+    .cursor-pointer {
+        cursor: pointer;
+    }
+
+    .fa-spin {
+        animation: fa-spin 1s infinite linear;
+    }
+}
+
+/* ── Animations ─────────────────────────────────────────────────────────── */
+@keyframes fa-spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(359deg);
+    }
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ── ABP Theme Variable Overrides (add to global styles.scss if needed) ── */
+/*
+:root {
+  --abp-smart-select-primary: #009ef7;
+  --abp-smart-select-error: #f1416c;
+  --abp-smart-select-bg: #ffffff;
+}
+*/
